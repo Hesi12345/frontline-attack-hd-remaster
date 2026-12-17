@@ -1,0 +1,68 @@
+# ==============================================================================
+# Frontline Attack: War Over Europe — Remaster & Reverse Engineering Workspace
+# Keep ALL original copyrighted game assets, large binaries, and local caches
+# out of version control.
+# ==============================================================================
+
+# --- Original Game Files & Directories ---
+WDFiles/
+bin/
+FontsCache/
+Manual/
+Meshes/
+Players/
+ReadMe/
+Troubleshooting/
+
+*.wd
+*.wd1
+*.par
+
+/FA.exe
+/FA.ex1
+/FA.ex2
+/config.exe
+/UNWISE.EXE
+/UNWISE.INI
+/INSTALL.LOG
+/HESI.err
+/fa_re.ini
+
+# --- Ghidra Project & Raw Reverse-Engineering Dumps / Working Stage Reports ---
+ghidra_proj/
+analysis/*
+!analysis/symbols_FA.ex2.csv
+
+# --- Generated HD Assets, Upscaler Weights, Temp Dirs & Release Packages ---
+hd_textures/
+dist/
+tmp_hd_work/
+tmp_test/
+tools/models/
+
+*.dds
+*.tex
+*.msh
+*.png
+*.zip
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+
+# --- Build Artifacts, Native Tools, Logs & Python Environments ---
+tools/proxy_d3d8/build/
+
+*.dll
+*.exe
+*.lib
+*.obj
+*.pdb
+*.log
+*.pyc
+
+__pycache__/
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db

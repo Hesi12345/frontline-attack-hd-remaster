@@ -1,0 +1,609 @@
+address,proposed_name,evidence
+007f7413,entry,"MSVC6 WinMainCRTStartup, calls WinMain (004090a0)"
+004090a0,WinMain,"4 args from entry; checks MMX/D3D8/dpnhpast, reads config, runs intro & MainLoop"
+0040a080,RegisterGameWindowClass,"RegisterClassA(\"EARTH2150_GAME\", WndProc=0040ad40)"
+0040a0f0,CreateGameWindow,"CreateWindowExA(\"EARTH2150_GAME\"), loads PARAMETERS\\WW2.par"
+0040a270,ResizeGameWindow,"AdjustWindowRect + MoveWindow + UpdateWindow"
+0040a310,AdjustWindowStyleForFullscreen,"SetWindowLongA(GWL_STYLE, style & 0xff3fffff)"
+0040a380,MainLoop,"PeekMessageA/TranslateMessage/DispatchMessageA loop + frame update/render"
+0040aad0,ParseCommandLine,"Splits lpCmdLine on space, handles -player <name>"
+0040ad40,WndProc,"Handles WM_CLOSE/WM_CREATE/WM_ACTIVATE/mouse/WM_POWERBROADCAST/WM_DEVICECHANGE"
+0040bb50,CheckSerialKeyRegistry,"Reads SerialKey from registry (gated around -player)"
+006e2280,InitDisplayMonitors,"Loads user32!EnumDisplayMonitors & GetMonitorInfoA"
+006e2b40,ReadRendererTypeConfig,"Reads RendererType under Graphics\\Default (returns 3 for D3D8)"
+006e2470,ReadGraphicsConfig,"Reads Renderer, Width, Height, BitDepth, RefreshRate, FullScreen under Graphics\\Default"
+006c26f0,D3D8_CreateInstance,"Direct3DCreate8(0xdc), stores IDirect3D8* in g_pD3D8 (00b68bb0)"
+006c2740,D3D8_EnumerateAdaptersAndModes,"Reads Graphics\\Enumeration, GetAdapterCount/Identifier/EnumAdapterModes"
+007ab790,Engine_InitGraphicsAndCoreTextures,"Calls 006e0180 and preloads CursorsMM.tex, SideColor.tex, Banner.tex"
+006e0180,Engine_InitRendererSubsystem,"Reads Processor\\Katmai, Graphics\\GammaCorrection, calls 006b9e80"
+006b9e80,Renderer_Initialize,"Shows window, calls 006ba020 with adapter/mode config"
+006ba020,D3D8_InitAndSetupPresentParams,"Direct3DCreate8, CheckDeviceType/DepthStencil, fills D3DPRESENT_PARAMETERS (00b68af8), calls 006baa40"
+006baa40,D3D8_CreateDevice,"GetDeviceCaps (HW T&L/VS1.1/PureDevice), calls IDirect3D8::CreateDevice -> g_pD3DDevice8 (00b68b58)"
+00719770,VFS_CloseStream,"Closes zlib/file stream and frees buffers"
+00719850,VFS_ReadStream,"Reads from raw file or zlib inflate (007a3160)"
+0071a5e0,VFS_InitZlibStream,"Allocates z_stream (0x38) and calls inflateInit2_ (0079fff0, \"1.1.3\")"
+0071bc50,VFS_OpenOrCopyResource,"Opens resource or copies from VFS"
+0071d2d0,VFS_LookupEntry,"Hash-table lookup in mounted VFS/WD index"
+0071e120,VFS_MountArchiveOrDirectory,"FindFirstFileA + parses WD/resource header 0x00d0a1ff and flags 0x08/0x10/0x20"
+0075fb80,InitParametersCRC,"Looks up PARAMETERS\\WW2.par and computes CRC"
+007a3160,zlib_inflate,"zlib 1.1.3 inflate state machine"
+007e5812,d3dx_zlib_inflate,"Second copy of zlib inflate (used by D3DX8/libpng)"
+00b68bb0,g_pD3D8,"IDirect3D8* pointer"
+00b68b58,g_pD3DDevice8,"IDirect3DDevice8* pointer"
+00b68af8,g_D3DPresentParams,"D3DPRESENT_PARAMETERS struct (52 bytes)"
+0085b7cc,g_hMainWnd,"Main HWND"
+0085b778,g_hInstance,"HINSTANCE from WinMain"
+01100a48,g_hKeyBaseRO,"HKLM/base read-only registry root HKEY"
+01100a44,g_hKeyBaseRW,"HKCU/base read-write registry root HKEY"
+00b69f58,g_pGraphicsAdapters,"Array of enumerated graphics adapter/mode objects"
+0040b6d0,VFS_StaticInit,"Static ctor reading FileSystem/DataPath/OutputDir, calls 0071c560"
+0071c560,VFS_InitFromRegistry,"Reads DataPath (semicolon-separated), mounts dirs and .wd via 0071db20"
+0071db20,VFS_MountPattern,"Parses *, ?, > recursive wildcards and calls 0071dd70 / 0071e120"
+0076e8e0,VFS_LoadBannersAndCache,"Uses 0071e120 to scan/load Banners and dynamic textures"
+01102c18,g_ParametersCRC,"CRC32 of PARAMETERS\\WW2.par GUID computed in 0075fb80"
+01102c10,g_NetStateFlags,"Network/EarthNet state bitmask"
+00718830,Timer_ReadTSC,"rdtsc() 64-bit CPU timestamp counter"
+00718840,Timer_CalibrateCpuFreq,"Calibrates RDTSC ticks per ms (010fd5ec) via QueryPerformanceCounter"
+0075bdc0,Net_UpdateTick,"Network/EarthNet per-frame update and peer timeout tick"
+00422710,Game_UpdateInputAndEdgeScroll,"Mouse/keyboard/edge-scroll input update called from MainLoop"
+006db1f0,Camera_UpdateTick,"Per-frame camera movement tick using RDTSC delta"
+006db710,Camera_ApplyTransform,"Applies clamped camera coordinates/zoom/angles to terrain bounds"
+007b47d0,Frame_Render,"Main frame render pass, HUD/debug text, EndScene/Present and adaptive FPS"
+007b3af0,Scene_RenderWorldPass,"Sets D3D8 viewport/lights, renders scene passes and draws minimap/quad"
+0069a050,Audio_Update3DListenerAndAmbient,"Updates 3D listener from camera position and ambient wind/rain volume"
+006bab90,D3D8_SetupDeviceStatesAndViewport,"GetDeviceCaps, sets D3D render/texture states, viewport and half-res floats (00b69fc8)"
+006baed0,D3D8_BeginSceneAndHandleLostDevice,"TestCooperativeLevel, Reset on D3DERR_DEVICENOTRESET, Clear and BeginScene"
+006bab40,D3D8_SetViewportRect,"Calls IDirect3DDevice8::SetViewport"
+006dcb20,Viewport_SetupAspect,"Computes viewport aspect ratio and width scale factor vs g_ScreenWidthF"
+006de980,Camera_BuildViewProjectionMatrix,"Builds View (LookAtLH), Proj (PerspectiveFovLH fov=0.483, aspect=-1.33f) and ViewProj"
+006deb90,Camera_WorldToScreenDynamic,"Rebuilds LookAtLH/PerspectiveFovLH (-1.33f) and projects dynamic world point"
+006de800,Camera_ProjectPoint,"Transforms 3D point by g_MatViewProj and scales by (H/W) and halfWidth"
+006de8c0,Camera_ProjectPointAlt,"Transforms 3D point by g_MatViewProjAlt and scales by (H/W) and halfWidth"
+007bd12f,D3DXMatrixLookAtLH,"D3DX8 look-at view matrix builder"
+007bd3bf,D3DXMatrixPerspectiveFovLH,"D3DX8 perspective projection matrix builder (hardcoded aspect -1.33f at 006de980/006deb90)"
+004dcda0,Par_LoadDefaultWW2,"Loads string IDs 5120/5123 (Parameters\\WW2.par) and calls Par_LoadArchiveSet"
+004dded0,Par_GetDefaultWW2Guid,"Resolves GUID of Parameters\\WW2.par from VFS"
+004dd1e0,Par_LoadArchiveSet,"Loads and parses .par stream(s) via 004dd720 and rebuilds entry hash index"
+004dd720,Par_DeserializeFile,"Validates PAR\\0 magic and version 0x0300, loads Section 1 (004de200) and Section 2 (004de360)"
+004dd920,Par_BuildEntryHashIndex,"Builds hash table of parsed .par entry names"
+004de200,Par_DeserializeGroupList,"Reads group count and deserializes group array (004903b0)"
+004de360,Par_DeserializeTechList,"Reads tech count and deserializes tech array (00546460)"
+00490330,ParGroup_Ctor,"Constructs ParGroup (vtable 0080f1b8)"
+004903b0,Par_DeserializeGroup,"Reads faction_id, group_type, entry_count and entries (005772d0)"
+005772d0,ParEntry_Ctor,"Constructs ParEntry (vtable 0081a2d0)"
+005773b0,Par_DeserializeEntry,"Reads entry name, links array, field types byte array and typed int32/string fields"
+00546380,ParTech_Ctor,"Constructs ParTech (vtable 008156d0)"
+00546460,Par_DeserializeTech,"Reads tech integers, 3 names and requirement string list"
+00b69ef8,g_ScreenWidth,"uint32 backbuffer width"
+00b69ef4,g_ScreenHeight,"uint32 backbuffer height"
+00b69f6c,g_ScreenWidthF,"float screen width"
+00b69f68,g_ScreenHeightF,"float screen height"
+00b69ee0,g_IsFullscreen,"uint32 fullscreen flag"
+00b69fc8,g_HalfWidthF,"float Width >> 1 set in D3D8_SetupDeviceStatesAndViewport"
+010fd5ec,g_CpuTicksPerMs,"Calibrated RDTSC ticks per millisecond"
+00b69c88,g_MatView,"4x4 float view matrix (D3DXMatrixLookAtLH)"
+00b69c48,g_MatProj,"4x4 float projection matrix (D3DXMatrixPerspectiveFovLH)"
+00b69c08,g_MatViewProj,"4x4 float View * Proj matrix"
+00871fd8,g_ParGroupsPtr,"Pointer to loaded PAR Section 1 groups array"
+00871fdc,g_ParGroupCount,"Loaded PAR Section 1 group count (1080 in WW2.par)"
+00871fec,g_ParTechsPtr,"Pointer to loaded PAR Section 2 tech array"
+00871ff0,g_ParTechCount,"Loaded PAR Section 2 tech count (3 in WW2.par)"
+006dea80,Camera_BuildViewProjectionAlt,"Builds g_MatView, g_MatProj and g_MatViewProjAlt (00b69bc8) with fov=0.483 aspect=-1.33f"
+006dd730,Camera_GetEyePosition,"Computes 3D camera eye coordinates from target, angles and distance"
+0070fa70,Terrain_FrustumCullVisibleTiles,"Culls terrain tiles against g_MatView * g_MatProj frustum in NDC"
+0070d6e0,Terrain_RenderAndPickCursor,"Updates visible terrain mesh and resolves mouse cursor tile intersection"
+00707510,Terrain_PickTileWithCamera,"Projects terrain tile corners via 006deb90 and tests cursor hit"
+00707730,Terrain_UpdateVisibleTileHeights,"Computes visible tile range and height bounds for camera"
+00707ff0,Math_PointInTriangle2D,"2D triangle point-containment test for cursor picking"
+004e1b00,Par_ValidateAndResolveSchemas,"Validates PAR group/class field counts and resolves cross-entry indices"
+004e1c70,Par_ValidateClassFieldCount,"Checks field_count against expected C++ struct size in g_ParSchemaChecks"
+004e1d40,Par_ResolveClassFieldRefs,"Resolves string entry references by class mask into runtime indices"
+004e1e10,Par_ResolveGroupFieldRefs,"Resolves string entry references by group_type into runtime indices"
+004e1ed0,Par_ResolveAllLinks,"Resolves link string arrays for PAR entries and techs"
+004e1fd0,Par_FreeResolvedLinkStrings,"Frees temporary link strings after index resolution"
+004f9860,Player_CanProduceUnit,"Checks unit cost (field[7]), build_capabilities (field[86]) and required buildings"
+004f9950,Player_CanConstructBuilding,"Checks building cost (field[7]) and required buildings"
+00433bb0,UnitPar_HasTurretWeapon,"Checks unit weapon_slot_0..3 indices (fields 45,47,49,51) for class 0x102"
+00433c10,UnitPar_GetRequiredBuildingId,"Reads required building index (fields 81,83,85) from unit PAR record"
+00481020,World_CreateObjectFromParId,"Instantiates world unit/building/object via ClassFactory and PAR record"
+00724370,ClassFactory_CreateByTypeId,"Allocates engine object by ClassTypeID (e.g. 0x500101 vehicle)"
+00544490,Par_IndexRaceEntries,"Indexes RACE_* groups (group_type=10) into global race lookup table"
+00b69bc8,g_MatViewProjAlt,"4x4 float World * View * Proj matrix (for objects and HP bars)"
+00b69cc8,g_MatWorldCurrent,"4x4 float current world transform matrix"
+0084aab4,g_CamNearZ,"Camera near Z clip plane"
+0084aab0,g_CamFarZ,"Camera far Z clip plane"
+0040a620,Simulation_ThreadLoop,"Separate simulation thread running fixed-timestep RDTSC tick (00477c60)"
+0040b010,Frame_SetTargetFps,"Sets g_FrameBudgetTicks (0085b788) and g_SimMaxAheadTSC (0085b780) from target FPS"
+0040b090,Frame_ToggleSync,"Zeroes or restores g_SimMaxAheadTSC (0085b780) for MainLoop-simulation sync"
+0071dd70,VFS_MountDirRecursive,"Enumerates directory and recursively calls VFS_MountPattern(baseDir, subPattern)"
+006de1d0,Camera_SelectProfile,"Copies ZoomMax/ZoomMin/ViewAngle from camera.dat profile array into globals"
+006de290,Camera_LoadDat,"Parses Interface\camera.dat Camera {} profile blocks into 00b69358"
+006da110,Camera_LoadSavedState,"Loads/serializes camera config including g_CamZoomMax (0084aad4) and g_CamFarZ (0084aab0)"
+006b6a00,Eco_Serialize,"Serializes ECO\0 (0x004F4345, v0x00030000) script object into 7 sections"
+006b6c10,Eco_CheckMagic,"Validates ECO\0 header magic and version"
+006b6ca0,Eco_Deserialize,"Deserializes ECO\0 script header, string/reloc/handler tables and x86 code section"
+0085b790,g_FrameStartTSC,"uint64 RDTSC timestamp at MainLoop frame start"
+0085b7b0,g_SimNextTickTSC,"uint64 RDTSC timestamp of next simulation tick"
+0085b780,g_SimMaxAheadTSC,"uint64 MainLoop-to-simulation sync window"
+0085b788,g_FrameBudgetTicks,"int32 MainLoop frame budget in RDTSC ticks"
+0085b7c4,g_Anim20HzCounter,"uint32 20 Hz animation tick counter updated in MainLoop"
+0085b7a0,g_SimThreadHandle,"HANDLE of Simulation_ThreadLoop thread"
+0085b7a4,g_SimThreadId,"DWORD thread ID of Simulation_ThreadLoop"
+0084aad4,g_CamZoomMax,"float max camera zoom distance (default 30.0, camera.dat 20.0)"
+0084aad8,g_CamZoomMin,"float min camera zoom distance (default 7.0, camera.dat 6.0)"
+00b69d10,g_CamZoomLockActive,"int flag enabling override max camera zoom (00b69d14)"
+00b69d14,g_CamZoomLockVal,"float override max camera zoom distance"
+006b6100,Eco_LoadAndRelocate,"Loads ECO\0 resource and relocates Sec 2/3/4/5/6 pointers against g_EcoApiTable"
+006b69c0,Eco_RelocateApiCalls,"Patches Sec 3 (code_offset, sym_id) call rel32 targets using g_EcoApiTable (00b685ec)"
+006b7950,Eco_RegisterApiFunc,"Registers native engine API function into g_EcoApiTable (00b685ec)"
+006b7ca0,Eco_RegisterApiFuncEx,"Registers extended native engine API function into g_EcoApiTable (00b685ec)"
+00632dc0,Eco_RegisterAllApiFunctions,"Root EarthC API registrar registering 2878 symbols across 00632dc0..0066d700"
+0049af20,Input_IsActionKeyDown,"Checks action hotkey state when g_pFocusedWidget==0 and g_GameState<4"
+00427c30,UI_CheckModalOverlay,"Checks/updates modal UI dialog state blocking camera scroll in Game_UpdateInputAndEdgeScroll"
+006dccb0,Camera_ApplyScrollVelocity,"Applies smoothed horizontal/vertical camera scroll delta from input"
+006c0d50,Renderer_SetFogColor,"Updates fog color globals and D3DRS_FOGCOLOR (0x22)"
+00707fb0,Terrain_SetFogParameters,"Stores atmospheric fog slope, exponent and offset (010fd498/9c/a0)"
+00707fd0,Terrain_SetWaterFogParameters,"Stores water fog parameters (0084c390/94, 010fd4a4)"
+0070de60,Terrain_AdjustDrawDistance,"Adapts g_FogDrawDist (0084c388) between 0084c384 and 0084c38c by frame time"
+007abe80,Frame_UpdateEnvironmentAndLighting,"Updates sky/sun/ambient/fog parameters per frame via 00707fb0"
+00b685ec,g_EcoApiTable,"Pointer to EarthC native API function pointer table (2878 entries)"
+00b685f0,g_EcoApiCount,"uint32 count of registered EarthC API functions (2878)"
+01102760,g_pFocusedWidget,"Pointer to active text/UI input widget blocking hotkeys when non-null"
+00860410,g_ActionToHotkeySlot,"int32 lookup array mapping actionId to hotkey slot index"
+00860c38,g_HotkeyScanTable,"uint32 pair table holding DirectInput scan code at slot*2"
+01102858,g_DirectInputKeyState,"uint8[256] DirectInput keyboard state buffer (bit 0x80 down)"
+0084c384,g_FogDrawDistMin,"float minimum adaptive terrain fog draw distance"
+0084c388,g_FogDrawDist,"float current terrain fog draw distance cutoff (default 50.0)"
+0084c38c,g_FogDrawDistMax,"float maximum adaptive terrain fog draw distance"
+0084c374,g_FogFadeBand,"uint32 terrain distance fog fade band width (default 8)"
+010fd498,g_FogSlope,"float atmospheric fog slope multiplier on pow(dist, g_FogExp)"
+010fd49c,g_FogExp,"float atmospheric fog distance exponent"
+010fd4a0,g_FogOffset,"float atmospheric fog base offset"
+0049afe0,Input_DispatchHotkey,"Dispatches DirectInput hotkey via g_HotkeyScanTable (__thiscall, 2 args, ret 8)"
+00468550,Input_GetActiveModifierKey,"Returns active modifier DIK code from g_ModifierKeyScanCodes (00830a50)"
+00830a50,g_ModifierKeyScanCodes,"uint32[6] {0x38 LAlt, 0xB8 RAlt, 0x1D LCtrl, 0x9D RCtrl, 0x2A LShift, 0x36 RShift}"
+006cc430,Tex_LoadFromVFS,"Loads .tex asset from VFS stream and dispatches to Tex_ParseFile (006f84d0)"
+006f84d0,Tex_ParseFile,"Parses TEX\0 (0x00584554) header, 4D dim grid, alias refs (0x08000000) and sub-images"
+006f8be0,Tex_DecodeSubImage,"Decodes TEX sub-image header, mipmap allocation and GRAY8/BGRA8888/JPEG20000888 pixel data"
+006f94c0,Tex_DecodeJpegIJL,"Decodes embedded JPEG buffer (0x20000888) via IJL15.DLL into BGRA8888 buffer"
+00b21274,g_Difficulty,"uint32 campaign/mission difficulty level (0=Easy, 1=Medium, 2=Hard)"
+0061f5f0,EcoApi_GetPointX,"EarthC API sym_id=2278: returns map waypoint X coordinate"
+0061f670,EcoApi_GetPointY,"EarthC API sym_id=2277: returns map waypoint Y coordinate"
+005c6770,EcoApi_CreateUnit,"EarthC API sym_id=1244: spawns unit from PAR template at coordinates"
+00632d00,EcoApi_SerializeInt,"EarthC API sym_id=8: save/load int32 in script state"
+005e97d0,EcoApi_AddProductionUnit,"EarthC API sym_id=1231: queues/enables AI production unit"
+005e99b0,EcoApi_AddProductionBuilding,"EarthC API sym_id=1227: queues/enables AI production building"
+00632c20,EcoApi_ReleaseObject,"EarthC API sym_id=172/512/549/2639: releases EarthC script object handle"
+0061f810,EcoApi_SetConsoleText,"EarthC API sym_id=2268: prints mission console message text"
+004d6130,EcoApi_UnitVCall_0x220,"EarthC API sym_id=97: calls unit vtable+0x220"
+004d6240,EcoApi_UnitGetPosX,"EarthC API sym_id=87: returns unit tile X (*(uint8*)(unit+0x31))"
+004d6260,EcoApi_UnitGetPosY,"EarthC API sym_id=86: returns unit tile Y (*(uint8*)(unit+0x33))"
+005c79b0,EcoApi_GetIFF,"EarthC API sym_id=1289: returns player IFF mask"
+004d56f0,EcoApi_UnitVCall_0x1D8,"EarthC API sym_id=115: calls unit vtable+0x1D8"
+004e8c00,EcoApi_UnitVCall_0x158,"EarthC API sym_id=151: calls unit vtable+0x158"
+0042dc30,EcoApi_NoOp,"EarthC API sym_id=1357/1358: 3-byte stub returning without action"
+005f1a20,EcoApi_IsUnitNearPoint,"EarthC API sym_id=2289: checks unit proximity to named/indexed point"
+00632360,EcoApi_AddWorldMapSign,"EarthC API sym_id=2247: places tactical marker sign on map"
+004d5fa0,EcoApi_UnitVCall_0x204,"EarthC API sym_id=104: calls unit vtable+0x204"
+004d6280,EcoApi_UnitGetPosZ,"EarthC API sym_id=85: returns unit height level (*(uint16*)(unit+0x34)>>13)"
+005ea5e0,EcoApi_AddArtileryOrAirStrike,"EarthC API sym_id=1201: triggers artillery/air strike at target"
+0061f7b0,EcoApi_CreateArtefact2,"EarthC API sym_id=2274: spawns map artefact trigger/marker"
+0061f910,EcoApi_AddConsoleTextDisplay,"EarthC API sym_id=2263: displays timed HUD console text"
+0059c410,EcoApi_GetDifficulty,"EarthC API sym_id=526: reads g_Difficulty (00b21274)"
+005f1d70,EcoApi_AddBriefing,"EarthC API sym_id=2269: plays mission briefing text & WAV audio"
+00632c40,EcoApi_ReleaseRef,"EarthC API sym_id=171/511/548/2638: releases reference handle"
+005c66f0,EcoApi_SetName,"EarthC API sym_id=1307: assigns script identifier name to object"
+005f0e90,EcoApi_GetPlayer,"EarthC API sym_id=2311: returns player controller pointer by index"
+005ebcd0,EcoApi_CommandMove,"EarthC API sym_id=461/2606: issues move order to unit/platoon"
+006323a0,EcoApi_RemoveWorldMapSign,"EarthC API sym_id=2246: removes tactical marker sign from map"
+005c79e0,EcoApi_GetIFFNumber,"EarthC API sym_id=1288: returns numeric IFF faction ID"
+00632cc0,EcoApi_SerializeHandle,"EarthC API sym_id=170/510: save/load object handle in script state"
+005ea7c0,EcoApi_CreatePlatoon,"EarthC API sym_id=1239: creates unit platoon container"
+005eb520,EcoApi_BeginQuickRecord,"EarthC API sym_id=471: starts AI/platoon quick-command recording"
+005eb5b0,EcoApi_EndQuickRecord,"EarthC API sym_id=470: ends AI/platoon quick-command recording"
+004d61a0,EcoApi_UnitIsAlive,"EarthC API sym_id=91: checks (*(uint32*)(unit+4) & 2) != 0"
+005f1070,EcoApi_SetGoalState,"EarthC API sym_id=2309: sets mission objective state"
+005e9ec0,EcoApi_MakeBombingAttack,"EarthC API sym_id=1211: orders bombing run at coordinates"
+00632590,EcoApi_RemoveArtefact,"EarthC API sym_id=2273: removes map artefact via 006325b0"
+005f0ef0,EcoApi_RegisterGoal,"EarthC API sym_id=2270: registers mission objective string"
+005f0fe0,EcoApi_EnableGoal,"EarthC API sym_id=2310: enables/reveals mission objective"
+005f0e50,EcoApi_EndMission,"EarthC API sym_id=2313: finishes mission (victory/defeat)"
+005c5fe0,EcoApi_AIEnableFeatures,"EarthC API sym_id=1318: sets AI behavior feature bitflags"
+005c7a80,EcoApi_AddResearch,"EarthC API sym_id=1285: grants research item to player"
+005c5dc0,EcoApi_ReloadAllAmmo,"EarthC API sym_id=1191: refills ammunition for player units"
+005c5830,EcoApi_GetNumberOfUnits,"EarthC API sym_id=1327: returns player unit count"
+0054cb50,EcoApi_Distance2D,"EarthC API sym_id=2: computes 2D Euclidean distance"
+005f1590,EcoApi_ClearArea,"EarthC API sym_id=2297: clears objects/units in area"
+005f1950,EcoApi_GetUnit,"EarthC API sym_id=2290: finds/returns unit at coordinates"
+006b8a50,Lan_DeserializeStream,"Deserializes LAN\0 v2 stream into g_LanHashTable (key bytes + UTF-16LE chars)"
+006b8d20,Lan_LoadAllFromVFS,"Enumerates and sorts Language\*.lan from VFS and calls Lan_DeserializeStream"
+00b68624,g_LanHashTable,"Bucket array pointer for loaded .lan localization string hash table"
+00b68628,g_LanHashBucketCount,"Number of buckets in g_LanHashTable"
+006cfcb0,Mesh_ReadHeader,"Reads and validates 3240-byte MESH v1 header (type 0=3D mesh, 1=sprite/UI)"
+006cff70,Mesh_WriteHeader,"Serializes 3240-byte MESH v1 header to stream"
+006f2e80,Mesh3D_Deserialize,"Deserializes MESH type=0 linked sub-meshes, extra textures and trailing records"
+006f2240,MeshPart_Deserialize,"Deserializes MESH sub-mesh 80B vertices, 8B triangles, anim arrays, pivot & texture"
+006c9930,MeshSprite_Deserialize,"Deserializes MESH type=1 recursive UI/sprite mesh nodes"
+006dcdb0,Camera_ApplyTilt,"Applies camera pitch/tilt delta on active viewport"
+006dce10,Camera_ApplyRotate,"Applies camera yaw rotation delta on active viewport"
+006dced0,Camera_ApplyZoom,"Applies camera zoom distance delta on active viewport"
+006dd870,Camera_SetFollowTarget,"Updates camera unit-follow state when g_CameraControlFlags bit 0x8000 is set"
+00756e60,Input_PollDevices,"Polls DirectInput mouse/keyboard buffers into 01102958..01102964"
+00757cf0,Input_GetMouseDragOrigin,"Returns drag start coordinates (int32* outX, int32* outY) for mouse button mask"
+00750140,UI_HitTestOverlay,"Tests whether (x, y) cursor lies over interactive HUD/overlay widget"
+007500d0,UI_PostInputUpdate,"Finalizes per-frame UI state after Game_UpdateInputAndEdgeScroll"
+0082ed74,g_CameraControlFlags,"uint32 bitmask controlling camera drag/zoom/follow/lock (0x2000, 0x8000, 0x01000000, 0xC0000000)"
+0082ed80,g_EdgeScrollSpeed,"float edge-of-screen camera scroll multiplier (default 1.0)"
+0082ed84,g_KeyboardScrollSpeed,"float keyboard/WASD camera scroll and rotate multiplier (default 1.0)"
+00b694d8,g_ActiveCameraIndex,"int32 index of active camera viewport (<0 disables camera input)"
+0110295c,g_MousePosX_Fixed8,"int32 cursor X position in 1/8th pixel fixed-point (pixel * 8)"
+01102960,g_MousePosY_Fixed8,"int32 cursor Y position in 1/8th pixel fixed-point (pixel * 8)"
+00493550,Level_GetFollowUnitCtrl,"__thiscall on g_pTooltipOrHudCtrl returning active player/faction wrapper for camera follow check"
+00476500,Level_LoadMissionPair,"Loads matching .mis and .lnd pair from Levels VFS, setups player slots and calls Mission_FinishLoad"
+00582390,Level_DeserializeLnd,"Deserializes LD03/LD04 .lnd terrain header, 16-bit heightmap, 3 grid layers and water map"
+00584240,Level_SerializeMission,"Serializes .mis mission header, optional terrain delta, waypoint tables 1/2 and start objects"
+00584ca0,Level_InspectMisAndLnd,"Validates .mis and .lnd headers/dimensions/GUID and prepares level load context"
+00587390,Level_LookupWaypoint,"Hash-bucket lookup (id>>4)%count unpacking packed (x,y)+level offset from waypoint table"
+0058e4a0,MissionHeader_Deserialize,"Deserializes MD06..MD09 mission header, terrain GUID/name, dimensions and 16 player slots"
+00b693ec,g_CamSlotsPtr,"void* array of 0xD0-byte camera slot structs"
+00b693f0,g_CamSlotsCount,"int32 number of camera slots in g_CamSlotsPtr"
+00b69bb0,g_CameraActiveFlag,"int32 non-zero enables Camera_UpdateTick"
+00b69d38,g_CamLastTickTSC,"uint64 previous RDTSC timestamp used by Camera_UpdateTick"
+0084aac0,g_CamZAccel,"float vertical camera acceleration (0.07f)"
+0084aac4,g_CamZDamp,"float vertical camera velocity damping (0.20f)"
+0084aac8,g_CamPitchClampFlag,"int32 1 clamps camera pitch to ViewAngleMin..ViewAngleMax, 0 clamps to 0..1.5533f"
+0084aacc,g_CamViewAngleMax,"float maximum pitch angle from camera.dat"
+0084aad0,g_CamViewAngleMin,"float minimum pitch angle from camera.dat"
+0084aaec,g_CamBorderMarginFlag,"int32 enables terrain border margin offset from level+0x68"
+0086cb70,g_LevelSlots,"void*[4] active loaded level slots (.lnd)"
+0086cb80,g_ActiveLevelPtr,"void* currently bound level object pointer"
+009676f8,g_TerrainWaterMap,"uint16[256*256] terrain water/depth flags (& 0x1fff = height)"
+00aebf10,g_TerrainHeightMap,"uint16[256*256] terrain elevation grid"
+00b25590,g_CamBoundsOverride,"int32[4] script override camera bounds {minX,minY,maxX,maxY}"
+00b255a0,g_CamBoundsOvActive,"int32 enables g_CamBoundsOverride"
+00416070,Hud_CreateBottomBar,"Creates bottom HUD bar & populates Menu dropdown via vcall +0x84 + 0x007553d0"
+0041dac0,Ui_MainCommandRouter,"Handles UI menu commands 0x2008 Objectives, 0x2009 Options, 0x200a End Mission"
+00421670,UI_DispatchInputEvent,"__cdecl(msg, ptOrKey, modFlags) routes DI keyboard/mouse events to focused/HUD"
+00426a40,App_OnWmClose,"WM_CLOSE confirmation dialog / exit handler"
+004840c0,Mission_ParseObjectRecord,"Parses .mis 9/13-col object, CornerOrEdge, bridge, railroad and train records"
+00484950,Mission_SerializeObjectRecord,"Formats .mis 9/13-col object and special prefixed records for Save/Editor"
+0049aee0,HudCtrl_OnKeyDown,"__thiscall vtable 0x0080F1D0+0x34: DIK_ESCAPE cancels mode/deselects; else hotkeys"
+0049afc0,HudCtrl_OnKeyUp,"__thiscall vtable 0x0080F1D0+0x38: dispatches hotkey release"
+0049f4a0,HudCtrl_CancelModeOrDeselect,"__thiscall clears build/order mode (+0x1D0/+0x25C) or unit selection"
+004a27f0,HudCtrl_GetMenuBar,"__thiscall vtable+0x84: returns *(void**)(this + 0x3EC) HUD MenuBar pointer"
+00583bd0,Level_DeserializeMisBody,"Deserializes .mis players, waypoints wp1/wp2 and string object list"
+007501f0,UI_SetFocusedWidget,"__cdecl(widget, flag) sets/clears g_pFocusedWidget (0x01102760)"
+00750c90,UI_DispatchKeyDown,"__cdecl(vkCode, modFlags) forwards WM_KEYDOWN to focused widget or modal stack"
+00754500,MenuBar_OnLButtonDown,"__thiscall vtable 0x00822688+0x58: toggles child submenu open/close & releases focus"
+007553d0,HudMenu_PopulateMainDropdown,"Populates HUD Menu dropdown items (Objectives/Options/Save/Load/End)"
+00755ba0,Menu_OnLButtonDown,"__thiscall vtable 0x008225C0+0x58: opens/closes submenu item and sets focus"
+00755e40,Menu_CollapseChildren,"__thiscall recursively hides child submenu items"
+00757900,Input_ProcessKeyEvent,"Translates DirectInput scancode to VK, updates g_MouseButtonFlags mods, calls 0x00421670"
+006bf5e0,D3D8_SetRenderStateWrap,"__cdecl wrapper for D3D8 render state pass setup"
+006f7a10,Console_RenderOverlay,"Renders in-game debug console overlay in Frame_Render"
+006f7e40,Hud_DrawDebugText,"__cdecl(x, y, text) renders HUD debug coordinate/stats string"
+0085c10c,g_ModalOverlayFlags,"uint32 bit 0x08 indicates active modal/briefing overlay"
+00b212a4,g_HudDisableMask,"uint32 bit 0x4000 indicates disabled HUD / cutscene"
+01102958,g_MouseButtonFlags,"uint32 mouse button + key modifier bitmask (0x04 Shift, 0x08 Ctrl, 0x20 Alt, 0x40 repeat)"
+01103098,g_FrameTimeRing,"float[4] circular buffer of recent frame durations (s) in Frame_Render"
+011030a8,g_FrameTimeRingHead,"int32 head index for g_FrameTimeRing"
+011030ac,g_FrameTimeRingTail,"int32 tail index for g_FrameTimeRing"
+010fd434,g_TerrainDrawDistLock,"int32 locks Terrain_AdjustDrawDistance growth when non-zero"
+0040a990,Simulation_ControlThread,"Starts, pauses, resumes or stops Simulation_ThreadLoop via _beginthreadex and events"
+0040af70,Simulation_SetTickRate,"Updates simulation tick frequency (g_SimTickHz) and recalculates g_SimTickStepTSC"
+0040b0f0,Simulation_AdjustStep,"Adjusts simulation tick step / speed multiplier"
+00477c60,Simulation_StepTick,"Executes one fixed-timestep simulation logic tick called from Simulation_ThreadLoop"
+006db1a0,Camera_UpdateSimSlots,"Per-sim-tick camera slot update called from Simulation_ThreadLoop"
+007182d0,SimQueue_Pump,"__thiscall(maxItems) ECX=0x0085B888 pumps simulation thread task queue"
+006a7120,Sound_LoadWpkDescriptor,"Loads Sounds\\%s.wpk (WPK\\0 v0/v1) sound variant descriptor list"
+006a5c20,Sound_LoadOrGetWaveAsset,"Hash-cached loader for wave sound asset referenced by .wpk entries"
+006a5f80,Sound_LoadWavStream,"Loads uncompressed RIFF/WAVE PCM from Wave22kH\\ or Wave44kH\\ VFS paths"
+006a6300,Sound_InitWaveBuffer,"Initializes DirectSound buffer from loaded WAV stream via Sound_LoadWavStream"
+006a18c0,Audio_OpenMusicOrStream,"Opens streaming .tws (MPEG-1 Layer II) music/video audio file via VFS"
+007b6270,Video_PlayIntroStream,"Plays .twv video together with synchronized .tws audio via Audio_OpenMusicOrStream"
+0082e6e8,g_SimTickHz,"uint32 base simulation tick frequency in Hz"
+0082e6ec,g_SimTickHzSaved,"uint32 saved singleplayer simulation tick frequency"
+0085b7a8,g_SimTickStepTSC,"uint64 RDTSC ticks per simulation step"
+0085b7b8,g_SimResetClockFlag,"uint32 non-zero resets g_SimNextTickTSC to current RDTSC"
+0085b7c8,g_SimTickCounter,"uint32 monotonically incremented simulation tick counter"
+0085b888,g_SimTaskQueue,"Simulation thread task queue object (ECX for SimQueue_Pump)"
+01102c8c,g_NetLatencyParam,"int32 multiplayer latency/window parameter used for g_NetMaxAheadTicks"
+01102d50,g_NetPauseSimFlag,"int32 non-zero pauses Simulation_StepTick in multiplayer"
+01102d7c,g_NetMaxAheadTicks,"int32 maximum simulation tick lookahead in multiplayer"
+01102d80,g_NetConfirmedTick,"uint32 last network-confirmed simulation tick in multiplayer"
+0040aaa0,Simulation_IsPaused,"Returns non-zero when simulation is paused (g_NetPauseSimFlag if g_GameState==2, else g_PauseEvent nonsignaled)"
+00402620,Viewport_GetSlot,"Returns viewport slot pointer by index (-1 = active g_ActiveCameraIndex)"
+00402be0,Viewport_GetCameraView,"__thiscall(idx) returns camera view object from viewport slot (+0x20 + idx*4)"
+00472db0,Game_PerformAutosave,"Triggers periodic singleplayer autosave mission snapshot in Simulation_StepTick"
+00478040,Viewport_GetActiveLevel,"Returns g_LevelSlots entry bound to viewport camera slot"
+004d45b0,Stats_UpdateRollingHistory,"Shifts rolling per-tick player statistics/resource history arrays"
+004ec710,Player_GetActiveLevel,"__thiscall returns *(void**)(followCtrl + 0x0C) active level pointer"
+00585fa0,Level_StepTick,"__thiscall(flags) steps world entities, buildings, projectiles, particles and level timers"
+00591720,Minimap_RebuildDirtyRect,"Rebuilds dirty rectangular region (or full) fog-of-war/minimap buffer"
+0059a7f0,Campaign_StepEcoScripts,"Steps active .eco campaign timers and delayed wave/dialogue triggers"
+0059ab20,Mission_CheckDelayedEnd,"Checks and dispatches deferred mission win/loss transition flags"
+00425670,Game_SpeedUp,"Increases g_SimTickHz by +5 Hz (up to 50 Hz) in non-MP mode via Simulation_SetTickRate"
+004256a0,Game_SpeedDown,"Decreases g_SimTickHz by -5 Hz (down to 5 Hz) in non-MP mode via Simulation_SetTickRate"
+004256d0,Game_SpeedReset,"Resets g_SimTickHz to 20 Hz in non-MP mode via Simulation_SetTickRate"
+004256f0,Game_SetSpeedHz,"Sets g_SimTickHz directly in non-MP mode via Simulation_SetTickRate"
+00425720,Game_NetSpeedUp,"Net/MP-aware variant increasing g_SimTickHz by +5 Hz (param_2=1)"
+00425750,Game_NetSpeedDown,"Net/MP-aware variant decreasing g_SimTickHz by -5 Hz (param_2=1)"
+00425780,Game_GetTickHz,"Returns current g_SimTickHz"
+0049ced0,Hotkey_OnSpeedUp,"Handles Num+ (DIK_ADD=0x4E) game speed-up hotkey and displays translateMessageSpeedUp"
+006a8350,TwvDecoder_Ctor,"Constructs 0x1CC0-byte TWV video decoder object (vtable 0x0081FF18)"
+006a8bb0,TwvDecoder_DecodeSliceLoop,"Decodes macroblocks inside one slice of a .twv frame"
+006a9210,TwvDecoder_ReadMacroblockHeader,"Reads custom MPEG-1 macroblock type, motion vectors, and CBP"
+006a9890,TwvDecoder_OpenHeaderAndInit,"Parses 20-byte big-endian TWV\\0 header (ver, width, height, fps16) and initializes YUV tables"
+006aa020,TwvDecoder_DecodeNextFrame,"Reads 0x00000100 picture header (3-bit type + P-frame MV params) and decodes slices"
+006aa630,TwvDecoder_MotionCompensateMb,"Performs Y + U/V macroblock motion compensation copy/interpolation"
+006aa870,TwvDecoder_MotionCompChroma,"MMX half-pel chroma block interpolation helper for .twv P-frames"
+006ab6d0,TwvDecoder_ConvertYuv420ToXrgb32,"MMX YUV420-to-32bpp XRGB texture uploader called from Video_BlitSurfaceCallback"
+006ac040,TwvDecoder_ScalarDeletingDtor,"Destroys TwvDecoder instance and frees bitstream/hash buffers"
+007b5b80,Video_BlitSurfaceCallback,"D3D8 surface lock/update callback dispatching YUV->RGB conversion (switch 1..5)"
+0083bfac,g_AutosaveEnabled,"int32 non-zero enables periodic autosave in Simulation_StepTick"
+0083bfb0,g_AutosaveMinutes,"int32 autosave interval in minutes"
+00842268,g_TwvIntraQuantMatrix,"uint32[64] default MPEG-1 intra quantization matrix copied by TwvDecoder_OpenHeaderAndInit"
+0085c07c,g_ViewportSlots,"void*[3] active viewport objects indexed by g_ActiveCameraIndex"
+0086cb10,g_WorldSimTickCount,"uint32 fixed simulation tick counter in gameplay mode (g_GameState < 3)"
+0086cb24,g_pLocalHudCtrl,"void* active local player/HUD controller passed to Level_GetFollowUnitCtrl"
+0086cb30,g_PlayerSlots,"void*[16] player simulation objects stepped via vcall +0x1C"
+0086cb94,g_MinimapForceRebuild,"uint32 non-zero forces full minimap rebuild in Simulation_StepTick"
+0086cbbc,g_EditorSimTickCount,"uint32 simulation tick counter in editor/menu mode (g_GameState >= 3)"
+01103094,g_pVideoTextureSurface,"void* D3D8 video surface/texture set up by Video_PlayIntroStream"
+0110369c,g_pActiveTwvDecoder,"TwvDecoder* active .twv video decoder instance"
+0041c430,Hud_UpdateCompassRect,Computes top-right compass square size (g_ScreenHeightF * 0.1) into g_CompassLeft..Bottom
+00422f40,Hud_RenderCompassAndUI,Draws HUD compass via 007b85b0 and active UI overlays via 0074ffe0 inside Frame_Render
+007b73a0,Cursor_Render,Handles mouse cursor hit-test and renders animated hardware/D3D8 cursor sprite
+007b7850,Cursor_DrawSprite,__cdecl draws multi-layer cursor frame quads directly via D3D8
+007b85b0,Hud_RenderCompass,Renders rotating compass base and needle quads into g_CompassLeft..Bottom
+0085c088,g_CompassLeft,int32 left screen pixel coordinate of top-right compass rect
+0085c08c,g_CompassTop,int32 top screen pixel coordinate of top-right compass rect
+0085c090,g_CompassRight,int32 right screen pixel coordinate of top-right compass rect
+0085c094,g_CompassBottom,int32 bottom screen pixel coordinate of top-right compass rect
+00473fe0,Mission_FlushUiState,Flushes pending HUD/mission UI refresh after delayed mission state transition
+004740f0,Mission_TriggerEnd,Triggers mission win/loss end transition with g_MissionEndResult
+004777a0,Level_FinishMission,Finalizes active mission level state before EcoVm end dispatch
+00478450,Mission_IsEndBlocked,Returns non-zero when mission win/loss end transition is currently blocked
+00479690,Campaign_OnMissionSwap,Updates campaign controller state when swapping or finishing a mission
+004797c0,Campaign_HasPostAction,Returns non-zero if campaign post-mission transition action is queued
+004a72d0,Campaign_RunPostAction,Executes queued campaign post-mission transition action
+004da460,FxChain_StepTick,__thiscall(level) steps staged particle/FX sequence in Level_StepTick (returns 0 when done)
+00502be0,RefObjPtr_Release,__thiscall releases refcounted pointer stored at *ECX and invokes deleting dtor
+0058d350,Level_StepDelayedEvents,__thiscall steps timed world delayed spawn/combat callbacks (0x1C stride)
+0058d680,Level_StepProjectiles,__thiscall steps active projectiles and ballistic trails in Level_StepTick
+00596fb0,Weather_StepTick,__thiscall(flags) ECX=level+0x13C updates rain/snow/wind weather emitters
+005f0c70,LevelEco_StepTick,__thiscall(flags) ECX=*(level+0x20) ticks level .eco script timers 0..7
+00699b90,Audio_PlaySound2D,__cdecl plays non-positional 2D sound wave asset
+0069ac30,Audio_PlaySoundChannel,__cdecl plays delayed sound asset on explicit audio channel
+006b45a0,EcoVm_DispatchTimer,"__stdcall(vm, timerIdx) invokes EarthC timer handler inside Eco VM"
+006b45d0,EcoVm_DispatchEvent2,"__stdcall(vm, evType, p1, p2) dispatches 2-arg campaign Eco VM event"
+006b4690,EcoVm_DispatchEvent1,"__stdcall(vm, evType, p1) dispatches 1-arg campaign Eco VM event"
+006b46f0,EcoVm_StepFrame,__stdcall(vm) advances campaign Eco VM frame execution
+006c2500,IntArray_SetSize,"__thiscall(newSize, growBy, zeroInit) resizes CArray<int> used by Stats_UpdateRollingHistory"
+00718b90,Engine_AllocZeroed,__cdecl(bytes) allocates and zero-initializes engine heap block
+006a85e0,TwvDecoder_DecodeIntraBlock,"__thiscall(blkIdx, dcPred) decodes MPEG-1 intra block DC/AC VLCs + dequant into Q4 buffer"
+006a8f10,TwvDecoder_TransformAndStoreMb,"__thiscall(mbIdx, mbType, mvs) applies MMX 2D IDCT (007b9faf) and motion/intra store"
+006a9030,TwvDecoder_ReadSliceHeader,"__thiscall reads 0x00000101..1AF slice start code, 5-bit qscale and first MBA"
+006a9660,TwvDecoder_ReadMacroblockAddrInc,__thiscall decodes MPEG-1 Table B.1 macroblock_address_increment + escape(+33)
+006a9700,TwvDecoder_ReadDcLumaDiff,__thiscall decodes MPEG-1 Table B.12 luminance DC size VLC + signed diff
+006a9790,TwvDecoder_ReadDcChromaDiff,__thiscall decodes MPEG-1 Table B.13 chrominance DC size VLC + signed diff
+007b9faf,TwvDecoder_Idct8x8_MMX,MMX 8x8 2D IDCT kernel operating on transposed Q4 DCT blocks
+00842168,g_TwvZigZagTable,uint32[64] column-major transposed zigzag table feeding MMX IDCT 007b9faf
+0083f218,g_CampaignEcoEventId,int32 queued campaign Eco VM event index (-1 = none)
+00871ea8,g_RollingStatBuffers,Rolling per-tick stat history pair (stride 0x24) updated by Stats_UpdateRollingHistory
+00b1bf10,g_LevelSpatialGrid,void*[64*64] 4x4-tile spatial entity grid stepped by Level_StepTick
+00b2120c,g_DelayedSoundListPtr,void* delayed campaign audio queue array (stride 0x0C)
+00b21210,g_DelayedSoundCount,int32 number of active entries in g_DelayedSoundListPtr
+00b21234,g_ActiveMissionIndex,uint32 active campaign mission index from level header +0x90
+00b21238,g_MissionUiRefreshFlg,int32 flag triggering Mission_FlushUiState at end of Mission_CheckDelayedEnd
+00b2123c,g_MissionEndDeferred,int32 flag deferring mission end transition during cutscene/dialog
+00b21240,g_MissionEndPending,int32 flag requesting mission finish/transition in Campaign_StepEcoScripts
+00b21244,g_CampaignEcoDivisors,uint32[8] tick divisor table for campaign Eco VM timers 4..11
+00b21264,g_CampaignEcoParam,uint32 parameter passed to EcoVm_DispatchEvent2 on mission finish
+00b21294,g_MissionEndResult,int32 mission completion outcome code (-1 = none)
+00b212ac,g_pCampaignEcoVm,void* active campaign EarthC VM instance
+00437a40,World_SpawnDelayedObject,"__cdecl(parId,x,y,layer,arg4,owner) spawns delayed world entity/FX at tile coords"
+004da6b0,FxChain_SpawnStageEffect,"__thiscall(level,parId,p3,p4) spawns FX stage particle/explosion/crater/sound from PAR flags"
+00568380,TrainSpline_StepMove,__thiscall advances locomotive/wagon along rail track spline (called by 0056d9f0/00570720)
+0056ac30,TrainChain_StepTick,__thiscall(level) steps linked train cars/segments along rail route
+0056da90,ArmoredTrain_StepTickWrap,__thiscall(level) wrapper adjusting +0x118 subobject and calling TrainChain_StepTick
+00570780,TrainWagon_StepTickWrap,__thiscall(level) wrapper adjusting +0x80 subobject and calling TrainChain_StepTick
+0058cfe0,Weather_ClearPrecipGrid,__thiscall(ECX=level) clears 64x64 precipitation tile visibility/effect grid
+0058e140,Minimap_ScanGridAndFog,"__stdcall(rect4,layer,fullClear) scans g_LevelSpatialGrid to paint minimap & FoW"
+00591370,Minimap_UpdateCameraFrustum,__cdecl updates camera frustum highlight pixels on minimap
+00592110,Minimap_DrawSelectionBox,"__cdecl(boxRect,flag) draws selection/viewport frame on minimap buffers"
+00597f90,Weather_UpdateCloudOrFog,"__thiscall(emitter,force) updates cloud/fog weather emitter"
+00598130,Weather_CleanupEmitter,__thiscall(emitter) detaches expired weather emitter resources
+005981f0,Weather_RebuildCounts,__thiscall recounts active weather emitters by type after removal
+005986d0,Weather_UpdateAmbientFx,__thiscall updates ambient atmospheric weather lighting/shader state
+005989d0,Weather_SpawnRainSnow,__thiscall(emitter) spawns rain/snow particles
+00598bd0,Weather_SpawnStormLightning,__thiscall(emitter) spawns storm rain and lightning flashes
+005993d0,Weather_StepAudioAndSky,__thiscall steps ambient weather audio loops and sky state
+006f9320,TexSurface_MarkDirtyUpload,__thiscall(ECX=surface) uploads dirty CPU surface buffer to D3D8 texture
+0084d068,g_RngSeedWeather,uint32 LCG random seed used by Weather_StepTick precipitation timing
+00b2015c,g_MinimapSelBoxRect,int32[4] active minimap overlay rectangle
+00b2016c,g_MinimapSelBoxActive,int32 non-zero draws g_MinimapSelBoxRect in Minimap_RebuildDirtyRect
+00b20178,g_MinimapDirtyQueueObj,IntArray holding dirty minimap tile coords queued for rebuild
+00b20190,g_MinimapDirtyTexFlags,uint32[4] per-quadrant dirty upload flags for minimap textures
+00b201a0,g_MinimapBufLiveArgb,uint32* live minimap ARGB pixel buffer
+00b201a4,g_MinimapBufOverlay,uint32* minimap unit/icon overlay buffer
+00b201a8,g_MinimapBufBaseArgb,uint32* base explored terrain minimap ARGB buffer
+00b201ac,g_MinimapBufFogFlags,uint32* per-tile FoW/shroud/frustum bitflags
+00b201b0,g_MinimapStrideShift,uint32 log2 stride of minimap buffers
+00b201b4,g_MinimapStride,uint32 tile stride of minimap buffers
+00b201bc,g_MinimapTexTable,uint8* 4D texture surface lookup descriptor for minimap
+00b201c0,g_MinimapMapRectX0,int32 minimap level bounds X0
+00b21018,g_MinimapShroudColor,uint32 ARGB shroud fill color for unrevealed minimap tiles
+00b211d8,g_MinimapActiveFlag1,int32 non-zero enables Minimap_RebuildDirtyRect
+00b211dc,g_MinimapActiveLevel,void* level object bound to minimap FoW system
+00b211e0,g_MinimapActiveFlag2,int32 second readiness flag for Minimap_RebuildDirtyRect
+01100198,g_SinTable256,float[256] precomputed engine sine lookup table
+01100598,g_CosTable256,float[256] precomputed engine cosine lookup table
+00482d40,CGameObject_StepTick,__thiscall(flags) base animation frame advance shared by CGameObject/CWorldEntity (+0xA4)
+0042d8f0,CCombatUnitBase_StepTick,"__thiscall(flags) base combat unit HP regen, turret/slot ticks and death cleanup (+0xA4)"
+0042efe0,CCombatUnitBase_PeriodicTick,__thiscall() periodic 16-player FoW visibility mask and stealth update (+0x56C)
+0054a0f0,CMobileUnit_StepTick,__thiscall(flags) unified mobile unit/squad StepTick: Move/Path -> CombatBase -> Orders -> EcoVM (+0xA4)
+004d1550,CVehicle_StepMove,"__thiscall() vehicle/tank movement, pathing, collision & damage pass (+0x6CC)"
+00438170,CBuilding_Ctor,__thiscall() constructor for buildings/factories (0x00010101)
+0043c1f0,CBuilding_StepTick,"__thiscall(flags) building construction, power/production, turrets & capture/death (+0xA4)"
+00439b90,CBuilding_PeriodicTick,__thiscall(force) periodic FoW update (30-tick cooldown) propagated to turrets (+0x56C)
+0045dd20,CWeaponTurret_StepTick,"__thiscall(flags) turret/weapon target scan, aim, reload and projectile fire (+0xA4)"
+00464930,CWeaponTurret_PeriodicTick,__thiscall() turret periodic FoW/targeting visibility update (+0x56C)
+00486bc0,CSoldier_StepTick,__thiscall(flags) single infantry soldier animation state machine & weapon tick (+0xA4)
+00487360,CSoldier_PeriodicTick,__thiscall() single soldier periodic FoW visibility update (+0x56C)
+0048b640,CSquad_StepMove,__thiscall() infantry squad coordination across 9 soldier slots (+0x6CC)
+0057c6d0,CAircraft_StepTick,"__thiscall(flags) fixed-wing aircraft 3D flight physics, altitude, bombing & airfield return (+0xA4)"
+0057e930,CParachute_StepTick,__thiscall(flags) paratrooper/supply parachute descent physics (+0xA4)
+0056d9f0,CArmoredTrain_StepTick,__thiscall(flags) armored train engine & turret tick along rail spline (+0xA4)
+00570720,CLocomotiveWagon_StepTick,__thiscall(flags) rail locomotive/wagon tick along rail spline (+0xA4)
+004b1b70,CLandMine_StepTick,__thiscall(flags) land mine 6-tick proximity scan on g_LevelSpatialGrid & detonation (+0xA4)
+004b2050,CLandMine_PeriodicTick,__thiscall() land mine periodic FoW detection/visibility update (+0x56C)
+004b56d0,CProjectile_StepTick,__thiscall(flags) ballistic projectile step dispatching via vcall +0x80 (+0xA4)
+004e2c00,CWorldProp_StepTick,__thiscall(flags) static world prop/tree minimal StepTick returning 1 (+0xA4)
+0080dec0,vtbl_CGameObject,"vtable for CGameObject (typeId=0x00000000, 333 slots)"
+00817a78,vtbl_CWorldEntity,"vtable for CWorldEntity (typeId=0x00000001, 387 slots)"
+008088b8,vtbl_CCombatUnitBase,"vtable for CCombatUnitBase (typeId=0x00000101, 443 slots)"
+00810510,vtbl_CTank,"vtable for CTank/ArmoredVehicle (typeId=0x00500101, 469 slots)"
+0080ea10,vtbl_CSquad,"vtable for CSquad infantry unit (typeId=0x20500101, 489 slots)"
+0080a260,vtbl_CBuilding,"vtable for CBuilding/Factory (typeId=0x00010101, main primary vtable)"
+0080b748,vtbl_CWeaponTurret,"vtable for CWeaponTurret (typeId=0x00000102, 353 slots)"
+0080e408,vtbl_CSoldier,"vtable for CSoldier (typeId=0x00010102, 357 slots)"
+0081a9c0,vtbl_CAircraft,"vtable for CAircraft (typeId=0x01040101, 436 slots)"
+0081b0a8,vtbl_CParachute,"vtable for CParachute (typeId=0x02040101, 436 slots)"
+00818840,vtbl_CArmoredTrain,"vtable for CArmoredTrain (typeId=0x00200101, 436 slots)"
+00818f18,vtbl_CLocomotiveWagon,"vtable for CLocomotiveWagon (typeId=0x00100201, 388 slots)"
+0080f8b8,vtbl_CLandMine,"vtable for CLandMine (typeId=0x00000801, 387 slots)"
+0080fec8,vtbl_CProjectile,"vtable for CProjectile (typeId=0x00010401, 401 slots)"
+008117c8,vtbl_CWorldProp,"vtable for CWorldProp (typeId=0x00000201, 388 slots)"
+008113f0,vtbl_CFxChain,"vtable for CFxChain staged effect (typeId=0x00010004, 6 slots)"
+00860288,g_ExpLevelThresholds,int32[8] (stride 16 B) unit veterancy XP rank promotion thresholds
+0086cb68,g_NeutralCapturePlayer,uint32 neutral faction capture flag when vehicle crew is knocked out
+008cf6f8,g_MineTriggerGrid,int16[] per-tile entity occupancy flags checked by CLandMine_StepTick
+00a2bef8,g_TerrainPassabilityGrid,"uint32[256*256] terrain passability, height-layer & edge-blocking bitfield"
+00b211d0,g_LocalPlayerMask,uint16 bitmask of local player(s) for FoW & minimap visibility transitions
+00404360,RefObjPtr_DeletingDtor,"__thiscall(freeSelf) decrements refcount of *ECX, calls dtor and optionally frees ECX"
+0042c880,CCombatUnitBase_TakeSplashDamage,"__thiscall(proj,dir,pos,dmg,pen,...) applies splash projectile damage, XP & vehicle capture (vcall +0x568)"
+0042cbe0,CCombatUnitBase_TakeDamage,"__thiscall(...) applies directional armor hit, damage & XP/stats (vcall +0x564)"
+0042d7b0,CCombatUnitBase_StepShield,__thiscall updates active energy shield state inside CCombatUnitBase_StepTick
+0042f930,CCombatUnitBase_AwardDamageXpAndStats,"__thiscall(slot,target,targetPlayer,hitRes) routes XP to gunner/crew and updates kill/damage stats"
+00482ee0,CGameObject_Destroy,"__thiscall(overkill,killerOwner) triggers unit/building destruction, wreck spawn & death FX"
+004862a0,CSoldier_AddExperience,"__thiscall(hitRes,outPromoted) adds +3 kill + (hitRes>>8) XP and advances rank 0..8"
+0048b3f0,CSquad_TakeSplashDamage,__thiscall(...) squad wrapper routing splash projectile damage across soldiers (vcall +0x568)
+0048b530,CSquad_TakeDamage,__thiscall(...) squad wrapper routing direct damage across soldiers (vcall +0x564)
+004b1ef0,CLandMine_Detonate,__thiscall(target) triggers directional/splash damage and mine self-destruction
+004b2130,Grid_FindPrimaryEntityAtTile,"__cdecl(x,y,zLayer,outPtr) finds primary targetable entity in spatial grid tile"
+004b2300,Grid_FindLandMineAtTile,"__cdecl(x,y,zLayer,playerMask,outPtr) finds hostile land mine at tile (x,y,zLayer)"
+0055e500,Armor_ApplyProjectileHit,__thiscall armor reduction & HP subtraction helper for splash projectile hits
+0055e630,Armor_ApplyDirectHit,__thiscall armor reduction & HP subtraction helper for direct hits
+0055e730,Armor_ComputeHitSide,"__thiscall(projFlags,hitPos,hitDir) returns hit side 0=N,1=E,2=S,3=W,4=G (top/bottom)"
+004b2880,CProjectile_SelectFlightHandler,__thiscall(projType) assigns this+0x80 flight update callback by weapon/ammo type
+004b4590,CProjectile_TriggerDirectImpact,"__thiscall(target,pos) applies single-target impact damage + splash fallback if target lost"
+004b4740,CProjectile_ApplyBeamDamageTick,"__thiscall(dmgA,dmgB) delivers continuous DoT damage tick for beam/flamer projectiles"
+004b49d0,CProjectile_DetonatePointHit,__thiscall(pos) finds single entity near impact point and applies TakeSplashDamage
+004b4bb0,CProjectile_TriggerSplashExplosion,"__thiscall(directTarget,pos,dir,flag) gathers entities in splash radius and spawns wave 004b56e0"
+004b56e0,CProjectile_StepSplashWave,__thiscall expands explosion shockwave (+0x40/tick) and applies queued TakeSplashDamage
+004b5b10,CProjectile_StepBeamDoT,__thiscall ticks beam/laser/flamer projectile TTL and applies periodic DoT damage
+004b5c80,CProjectile_StepGuidedDirect,__thiscall steps direct/guided fast projectile flight (type 3 flag=1) using atan LUT
+004b6810,CProjectile_StepHomingRetarget,__thiscall steps homing missile with target re-acquisition (004bf810)
+004b6fc0,CProjectile_StepTorpedoOrLowAltMissile,__thiscall steps low-altitude homing/torpedo missile with fuel countdown
+004b7770,CProjectile_StepBallisticArcToTarget,__thiscall steps parabolic ballistic shell locking onto moving target
+004b7f90,CProjectile_StepGravityArc,__thiscall steps gravity-driven free-fall ballistic shell/mortar arc
+004b83d0,CProjectile_StepBombDrop,__thiscall steps aircraft bomb free-fall physics toward terrain/water impact
+004b87c0,CProjectile_StepDiveBomb,__thiscall steps dive-bomb / steep ballistic drop physics
+004b8ca0,CProjectile_StepRocketBoostAndCruise,__thiscall steps multi-stage rocket (30-tick boost ramp then cruise/dive)
+004b9520,CProjectile_StepHighArcArtillery,__thiscall steps high-angle artillery / MLRS rocket with ascent/cruise/descent states
+004b9fc0,CProjectile_StepVerticalDrop,__thiscall steps vertical drop / direct terrain impact shell (default handler)
+004ba1b0,CProjectile_StepLinearFixedVel,__thiscall steps constant-velocity linear unguided projectile (type 0xB)
+004ba3a0,CProjectile_StepClusterOrGuidedBomb,__thiscall steps guided/cluster bomb drop (type 2)
+004c30a0,CVehicle_UpdateOrdersAndCombat,"__thiscall updates turret recoil, smoke/FX state and primary vehicle orders (+0x6D0)"
+004c3b10,CVehicle_UpdateOrdersSecondary,__thiscall secondary vehicle order/turret update path (+0x6D4)
+004c5460,CVehicle_SelectNextPathStep,__thiscall(outAction) queries passability grid & pathfinder to pick next move/turn step
+004c6540,CVehicle_AvoidLocalCollision,"__thiscall(tileX,tileY,zLayer) evaluates 8 neighbor directions to avoid unit collisions"
+004c7c50,CVehicle_FindPathAStar,"__thiscall(tx,ty,z,flags) main hierarchical tile pathfinder on g_TerrainPassabilityGrid"
+004ca810,CVehicle_InterpolateTurnAndMove,__thiscall interpolates sub-tile vehicle position/heading via curve LUT 0083cdc0
+004cae50,CVehicle_PlanTurnAndSpeed,"__thiscall plans multi-tile turn arcs, terrain speed penalties and tile reservations"
+004cf900,CVehicle_UpdateTerrainPitchAndPos,__thiscall updates vehicle elevation/pitch interpolation during movement
+004d49b0,CVehicle_CrushOrSweepMinesFront,"__thiscall checks 3 forward sensor points (front, +/-32 angles) for hostile mines"
+0045c880,CWeaponTurret_AimElevationAndAzimuth,__thiscall(targetPos) computes 8-bit azimuth/elevation via atan LUT 0084d090 and rotates barrel
+0045f800,CWeaponTurret_EvaluateTargetAndAmmo,"__thiscall checks current target validity, ammo/reload state and turret readiness"
+0045fb40,CWeaponTurret_StepIdleOrTrack,__thiscall updates turret tracking state when acquiring/holding target
+0045fe60,CWeaponTurret_StepReloadCooldown,__thiscall decrements weapon reload/burst timers and resets firing state
+00460190,CWeaponTurret_AcquireTargetAndFire,"__thiscall(posOut) scans g_LevelSpatialGrid targets, ranks priority, aims & spawns CProjectile"
+010ffd98,g_TanTable256,float[256] tangent lookup table for directional armor hit side math
+0084d090,g_Atan256Table,int32_t[257] 8-bit arctangent lookup table (0..64) for turret azimuth and elevation
+004239f0,DebugLogStub_Noop,__cdecl empty debug log stub (single ret instruction)
+00431760,CCombatUnitBase_GetTargetList,__thiscall() returns hull sorted target-candidate list pointer
+004368d0,TargetList_QuickSort,"__thiscall(lo,hi) recursive quicksort on turret target-candidate list"
+0045cec0,CWeaponTurret_StepAzimuth,"__thiscall(packedOrient,targetAzim) steps turret yaw angle toward target within arc limits"
+0045d920,CWeaponTurret_LockTarget,"__thiscall(target,param) locks turret onto acquired target and updates refcount"
+00462210,CWeaponTurret_CheckLineOfSight,"__thiscall(target,muzzlePos,flag) checks turret LOS and range validity (returns 5 if clear)"
+00464480,CWeaponTurret_GetReloadBonus,__thiscall() returns gunner-rank reload speed bonus for active weapon slot
+004645f0,CWeaponTurret_CanTargetAir,__thiscall() returns non-zero if turret weapon can engage aerial targets
+00464760,CWeaponTurret_CanTargetSub,__thiscall() returns non-zero if turret weapon can engage submerged/water targets
+00464a70,TargetEntry_CopyCtor,__thiscall(src) copy-constructs 8-byte refcounted TargetListEntry
+00464aa0,TargetEntry_CopyAssign,__thiscall(src) copy-assigns 8-byte refcounted TargetListEntry
+004b2bc0,CProjectile_GetOwnerPlayer,__thiscall() returns *(void**)(this+0xD4) projectile owner player pointer
+004b3f10,CProjectile_GetWeaponClass,__thiscall() returns weapon class id from projectile par entry (+0x9C)
+004bd320,CProjectile_CollideTerrain,"__cdecl(pos,outHit,ignore,hOff,p5,checkGrid) tests projectile vs terrain/units/grid"
+004bf600,CProjectile_GetTrailPos,__thiscall(outPos) computes current trail FX emitter position
+00559e80,CFxObject_SetPosition,"__thiscall(pos,param) moves attached particle/trail FX object to world position"
+0080de3c,vtbl_CPlayer,primary vtable for CPlayer controller (slot +0x1C = CPlayer_StepTick)
+0047aeb0,CPlayer_Ctor,"__thiscall() constructor initializing level player sub-slots, AI sub-controller and alerts"
+0047c1a0,CPlayer_StepTick,"__thiscall(flags) steps active CPlayerLevel sub-slots (+0x08..+0x14), alerts and AI controller"
+0047c160,CPlayer_GetLevelByIndex,__thiscall(slotIdx) returns *(void**)(this + 8 + slotIdx*4) CPlayerLevel pointer
+008124d0,vtbl_CPlayerLevel,primary vtable for per-level CPlayerLevel economy and reinforcement controller
+004ee230,CPlayerLevel_CleanupAllLists,__thiscall() releases owned units, building hash table and active mission lists
+004ec720,CPlayerLevel_GetSlotIndex,__thiscall() returns *(int32_t*)(this + 0x10) level slot index (0..3)
+004ef200,CPlayerLevel_AlertUnderAttack,"__thiscall(a1,pos,a3) records under-attack alert coordinates and audio warning"
+004ef570,CPlayerLevel_OnUnitDamaged,__thiscall() notifies player controller that a unit/building took damage
+004fc7b0,CPlayerLevel_DispatchBuildingOrReinforcement,"__thiscall(unitObj) stores built unit in off-map reserve or dispatches heli transport"
+004fcef0,CPlayerLevel_AddMoney,"__thiscall(amount,toHqFirst) deposits money round-robin into HQ and storage silos"
+0042da70,CCombatUnitBase_StepRegenAndCrew,"__thiscall(flags) updates shield, HP regen, 9 crew/addon slots (+0x24) and footer hook"
+004347d0,CCombatUnitBase_DamageCrewSlots,"__thiscall(dmg,ignoreArmor,a3,prioMode,outSlot,outKills) distributes damage across 9 crew/squad slots"
+00443f90,CBuilding_StepDoorAnimations,__thiscall() steps open/close building door frame counters (+0x44/+0x46)
+00444cb0,CBuilding_OnDestroyedOrReplace,__thiscall() handles building destruction, resource dump (+0x1E8) and ruin/replacement spawn
+0043c870,CBuilding_StepSupplyDepot,__thiscall() periodic supply depot tick scanning nearby units and dispatching resupply order 0x27
+0043c990,CBuilding_StepConstructionAndFactory,"__thiscall() state machine (6..0xC) for building construction, factory open/produce and unit deploy"
+0043d130,CBuilding_StepBridgeOrGate,"__thiscall() state machine (0x11..0x14) opening/closing gate/bridge with mine and grid checks"
+0043d4a0,CBuilding_StepResourceGenerator,__thiscall() periodic passive income generator adding credits via CPlayerLevel_AddMoney
+0043d530,CBuilding_StepSuperweaponOrAirfield,"__thiscall() state machine (0xE..0x10) charging and triggering linked superweapon/airfield groups"
+0043e9f0,CBuilding_StepUnitProduction,__thiscall() steps active unit production queue progress inside factory buildings
+00486320,CSoldier_ApplyDamage,"__thiscall(inOutDmg,ignoreArmor) applies soldier armor mitigation and reduces soldier HP"
+00487380,CSoldier_IsDeathAnimComplete,__thiscall() returns 1 when soldier reached death state 0x10 final animation frame
+006c1010,D3D8_SelectTextureFormats,"Reads Graphics\Direct3D\UseTrueColorTextures (ignored) and selects 4 uncompressed D3DFORMAT globals via CheckDeviceFormat"
+006c1340,D3D8_UploadTexSurface,"__cdecl(CTexSurface*) creates D3DPOOL_MANAGED IDirect3DTexture8 and converts BGRA8888 CPU mips to 16/24/32-bit surface"
+006c1960,D3D8_WriteBackBufferRect,"Writes BGRA8888 pixel rectangle directly to locked D3D8 backbuffer surface"
+006c1db0,D3D8_ReadBackBufferRect,"Reads backbuffer pixel rectangle into CPU BGRA8888 buffer"
+006c3170,D3D8_GetFormatBitsPerPixel,"Returns bits per pixel (8/16/24/32) for uncompressed D3DFORMAT; returns 0 for DXT1-DXT5"
+006bb120,D3D8_ClearTextureStage0,"Clears stage 0 texture via IDirect3DDevice8::SetTexture(0, NULL)"
+006bb140,D3D8_BindTexSurface,"__cdecl(CTexSurface*, stage) binds IDirect3DTexture8 and configures alpha blend states from surface flags"
+006bb1f0,D3D8_ReleaseTexSurface,"__cdecl(CTexSurface*) releases COM IDirect3DTexture8 (+0x44) and clears uploaded quality (+0x40)"
+006c0c70,D3D8_SetTextureFilterMode,"Toggles stage 0 MINFILTER/MAGFILTER between POINT(1) (param=0, 2D UI) and LINEAR(2) (param!=0)"
+006c0cd0,D3D8_SetTextureFilterCustom,"Sets stage 0 MINFILTER and MAGFILTER explicitly via SetTextureStageState"
+006bcd80,D3D8_InitQuadIndexBuffers,"Allocates D3D8 shared triangle/quad index buffers based on D3DCAPS8 MaxPrimitiveCount"
+006cc0a0,Tex_CreateDynamic,"Allocates dynamic procedural CTexture (e.g. Banner.tex, cursor capture, fog/lightmap) and registers in g_TexCachePtrs"
+006cc8b0,CTexture_BindFrame,"__thiscall(frameKey, quality, stage) computes sub-image index and binds via CTexSurface_BindAndTrackLRU"
+006cca60,CTexture_UpdateMaterialFlags,"__thiscall() maps sub-image[0] flags (+0x08) to CTexture material blend flags (+0x38)"
+006ccad0,CTexture_ReloadFromVFS,"__thiscall(vfsPath) reloads CTexture from VFS and re-inserts into sorted g_TexCachePtrs"
+006cce10,TexCache_ReloadAll,"Reloads all non-procedural cached CTexture entries from VFS (except #...# and Banner.tex)"
+006ccf10,TexCache_ReloadNonTerrain,"Reloads all non-procedural cached CTexture entries except Teren* and Banner.tex"
+006cd020,CTexture_InitDimBitMasks,"__thiscall(d0,d1,d2,d3) precomputes 4D sub-image bitmasks (+0x0C..+0x18) and shifts (+0x1C..+0x20)"
+0058fd00,CTexture_ComputeSubImageIndex,"__thiscall(frameKey) unpacks 4D frameKey into flat sub-image index in CTexture+0x28"
+0058fd50,Level_LoadPaletteTexturesCpu,"Loads two .tex assets and copies raw CPU pixels directly into fixed .bss buffers 00b201d0 (0x400 dwords) and 00b1ff40"
+006f8090,CTexSurface_Cleanup,"__thiscall() evicts CTexSurface from LRU list, releases IDirect3DTexture8 (+0x44) and frees CPU pixels (+0x34)"
+006f8110,CTexSurfaceArray_CreateDynamic,"Creates array of blank dynamic CTexSurface objects with allocated CPU pixel buffers"
+006f8b40,CTexSurface_Dtor,"__thiscall(deleteFlag) evicts CTexSurface from LRU, releases D3D8 texture and frees CPU buffer"
+006f8f10,CTexSurface_BindAndTrackLRU,"__thiscall(quality, stage) ensures GPU upload via LRU manager, binds texture and records frame timestamp"
+006f8fe0,CTexSurface_EnsureUploadedLRU,"__thiscall(quality) uploads CTexSurface via D3D8_UploadTexSurface; evicts LRU textures on OOM and retries"
+00745600,UI_RenderGlyphQuad,"Renders 2D UI font glyph quad computing UVs from pixel coords divided by CTexSurface width/height"
+0072df60,UI_LoadImageTexture,"Loads 2D UI .tex image by wide string name via Tex_LoadFromVFS and delegates to UI_SetupImageUvGrid"
+0072e1e0,UI_SetupImageUvGrid,"Configures normalized 0..1 UV grid and tile layout (3x2/4x3/5x4 for Bkg*.tex) on UI image widget"
+00705cc0,Terrain_InitResourcesAndTextures,"Initializes terrain chunk pools and preloads Symbolic/TerrainBump/Arrows/resource .tex"
+00b68b44,g_D3DFmtTex16Bit,"D3DFORMAT chosen for low-mem flag 0x8000 textures (1st choice D3DFMT_R5G6B5=0x17)"
+00b68b48,g_D3DFmtTexAlpha1Bit,"D3DFORMAT chosen for 1-bit alpha flag 0x10 textures (1st choice D3DFMT_A8R8G8B8=0x15)"
+00b68b4c,g_D3DFmtTexOpaque,"D3DFORMAT chosen for opaque textures (1st choice D3DFMT_X8R8G8B8=0x16)"
+00b68b50,g_D3DFmtTexAlphaSmooth,"D3DFORMAT chosen for smooth-alpha flag 0x60 textures (1st choice D3DFMT_A8R8G8B8=0x15)"
+00b68cb0,g_TexCachePtrs,"Sorted array of loaded CTexture* pointers (binary-searched by VFS path at +0x48)"
+00b68cb4,g_TexCacheCount,"uint32 count of loaded CTexture entries in g_TexCachePtrs"
+00b899f8,g_UploadedTexSurfaceLRU,"Array of currently GPU-resident CTexSurface* pointers managed by CTexSurface_EnsureUploadedLRU"
+00b899fc,g_UploadedTexSurfaceCount,"uint32 count of GPU-resident CTexSurface entries in g_UploadedTexSurfaceLRU"

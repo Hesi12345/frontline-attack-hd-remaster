@@ -1,0 +1,6 @@
+--max=10
+--maxsize=20000
+addr:0071bc50
+addr:0071b800
+addr:0071e120
+ref:01100a48

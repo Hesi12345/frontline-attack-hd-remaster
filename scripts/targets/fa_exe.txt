@@ -1,0 +1,10 @@
+--max=40
+addr:00401367
+imp:LoadStringA
+imp:RegOpenKeyExA
+imp:RegQueryValueExA
+imp:CreateProcessA
+imp:GetCommandLineA
+imp:LoadLibraryA
+imp:GetModuleFileNameA
+imp:MessageBoxA

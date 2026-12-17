@@ -1,0 +1,9 @@
+--max=15
+--maxsize=40000
+addr:0071c560
+callers:0071c560
+addr:00470670
+addr:00727780
+addr:0040b250
+addr:0071c400
+ref:01102c10

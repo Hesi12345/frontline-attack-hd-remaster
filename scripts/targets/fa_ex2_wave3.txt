@@ -1,0 +1,9 @@
+--max=10
+--maxsize=40000
+addr:00719770
+addr:00719850
+addr:0071a5e0
+addr:0071c400
+addr:0071d2d0
+addr:00470850
+addr:007270a0

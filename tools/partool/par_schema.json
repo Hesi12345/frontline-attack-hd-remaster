@@ -1,0 +1,92 @@
+{
+  "_description": "Schemat znanych indeksow pol w plikach PAR\\0 (WW2.par) z gry Frontline Attack: War Over Europe",
+  "_sources": [
+    "FA.ex2: 0x004DD720 (Par_DeserializeFile), 0x005773B0 (Par_DeserializeEntry)",
+    "FA.ex2: 0x004F9860 / 0x00523370 (Cost, HP, Capabilities), 0x00481020 / 0x004819C0 (ClassTypeID), 0x00433BB0 / 0x0082F5A4 (WeaponSlots), 0x00433C10 / 0x0082F5D8 (RequiredBuildings), 0x004840C0 (Flags +0x94)",
+    "Analiza danych z Parameters\\WW2.par"
+  ],
+  "group_types": {
+    "1": {
+      "label": "Vehicles/Units",
+      "fields": {
+        "0":   {"name": "class_type_id",          "type": "i32", "confidence": "code_verified", "note": "Identyfikator klasy C++ fabryki 0x00724370 (np. 0x500101 = pojazd)"},
+        "1":   {"name": "mesh_path",              "type": "str", "confidence": "data_inferred", "note": "Sciezka modelu .msh"},
+        "4":   {"name": "icon_path",              "type": "str", "confidence": "data_inferred", "note": "Ikona w interfejsie produkcji"},
+        "7":   {"name": "cost",                   "type": "i32", "confidence": "code_verified", "note": "Koszt produkcji (+0x1c w 0x004F9860 i 0x00523370)"},
+        "8":   {"name": "max_hp",                 "type": "i32", "confidence": "code_verified", "note": "Maksymalne punkty wytrzymalosci (+0x20 w 0x00523370)"},
+        "9":   {"name": "move_sound",             "type": "str", "confidence": "data_inferred", "note": "Dzwiek ruchu (np. SND_MOV_TANK_5)"},
+        "11":  {"name": "damage_smoke_effect",    "type": "str", "confidence": "data_inferred", "note": "Efekt dymu uszkodzen (np. PSMOKE_HP)"},
+        "13":  {"name": "death_explosion_effect", "type": "str", "confidence": "data_inferred", "note": "Efekt eksplozji przy zniszczeniu"},
+        "15":  {"name": "wreck_entry",            "type": "str", "confidence": "data_inferred", "note": "Nazwa wpisu wraku (np. WGER_TIGER)"},
+        "17":  {"name": "armor_or_weight",        "type": "i32", "confidence": "data_inferred", "note": "Wspolczynnik pancerza/masy (np. Tiger=300, Pz3F=180, Pershing=400)"},
+        "19":  {"name": "resist_type_0",          "type": "i32", "confidence": "data_inferred", "note": "Odpornosc/mnoznik obrazen klasa 0 (50..100)"},
+        "20":  {"name": "resist_type_1",          "type": "i32", "confidence": "data_inferred", "note": "Odpornosc/mnoznik obrazen klasa 1"},
+        "21":  {"name": "resist_type_2",          "type": "i32", "confidence": "data_inferred", "note": "Odpornosc/mnoznik obrazen klasa 2"},
+        "37":  {"name": "unit_flags",             "type": "i32", "confidence": "code_verified", "note": "Maska bitowa flag jednostki (+0x94 w 0x004840C0)"},
+        "40":  {"name": "ai_role",                "type": "str", "confidence": "data_inferred", "note": "Rola / zachowanie (np. LOCATE)"},
+        "44":  {"name": "weapon_slot_0_name",     "type": "str", "confidence": "code_verified", "note": "Nazwa wiezyczki/uzbrojenia slot 0"},
+        "45":  {"name": "weapon_slot_0_idx",      "type": "i32", "confidence": "code_verified", "note": "Indeks slot 0 rozwiazywany w runtime (+0xb4 w 0x00433BB0 / 0x0082F5A4)"},
+        "46":  {"name": "weapon_slot_1_name",     "type": "str", "confidence": "code_verified", "note": "Nazwa uzbrojenia slot 1"},
+        "47":  {"name": "weapon_slot_1_idx",      "type": "i32", "confidence": "code_verified", "note": "Indeks slot 1 (+0xbc w 0x0082F5A4)"},
+        "48":  {"name": "weapon_slot_2_name",     "type": "str", "confidence": "code_verified", "note": "Nazwa uzbrojenia slot 2"},
+        "49":  {"name": "weapon_slot_2_idx",      "type": "i32", "confidence": "code_verified", "note": "Indeks slot 2 (+0xc4 w 0x0082F5A4)"},
+        "50":  {"name": "weapon_slot_3_name",     "type": "str", "confidence": "code_verified", "note": "Nazwa uzbrojenia slot 3"},
+        "51":  {"name": "weapon_slot_3_idx",      "type": "i32", "confidence": "code_verified", "note": "Indeks slot 3 (+0xcc w 0x0082F5A4)"},
+        "80":  {"name": "req_building_0_name",    "type": "str", "confidence": "code_verified", "note": "Wymagany budynek/badanie 0"},
+        "81":  {"name": "req_building_0_idx",     "type": "i32", "confidence": "code_verified", "note": "Indeks wymogu 0 (+0x144 w 0x00433C10 / 0x0082F5D8)"},
+        "82":  {"name": "req_building_1_name",    "type": "str", "confidence": "code_verified", "note": "Wymagany budynek/badanie 1"},
+        "83":  {"name": "req_building_1_idx",     "type": "i32", "confidence": "code_verified", "note": "Indeks wymogu 1 (+0x14c w 0x0082F5D8)"},
+        "84":  {"name": "req_building_2_name",    "type": "str", "confidence": "code_verified", "note": "Wymagany budynek/badanie 2"},
+        "85":  {"name": "req_building_2_idx",     "type": "i32", "confidence": "code_verified", "note": "Indeks wymogu 2 (+0x154 w 0x0082F5D8)"},
+        "86":  {"name": "build_capabilities",     "type": "i32", "confidence": "code_verified", "note": "Flagi budowy/produkcji (+0x158 w 0x004F9860 i 0x00523370)"},
+        "88":  {"name": "speed_or_sight_0",       "type": "i32", "confidence": "data_inferred", "note": "Parametr ruchu/zasiegu widzenia (np. 18-24)"},
+        "90":  {"name": "speed_or_sight_1",       "type": "i32", "confidence": "data_inferred", "note": "Parametr ruchu/zasiegu widzenia"},
+        "107": {"name": "camo_entry",             "type": "str", "confidence": "data_inferred", "note": "Kamuflaz (np. GER_KAMUF_H)"}
+      }
+    },
+    "2": {
+      "label": "Weapons/Turrets",
+      "fields": {
+        "0":  {"name": "class_type_id",   "type": "i32", "confidence": "code_verified", "note": "0x102 (258) = wieza/uzbrojenie (0x00433BB0)"},
+        "1":  {"name": "mesh_path",       "type": "str", "confidence": "data_inferred", "note": "Model wiezy/lufy"},
+        "9":  {"name": "shoot_sound",     "type": "str", "confidence": "data_inferred", "note": "Dzwiek wystrzalu (np. SND_SHOOT_88PAK)"},
+        "17": {"name": "salvo_or_type",   "type": "i32", "confidence": "data_inferred", "note": "Typ broni / liczba luf"},
+        "18": {"name": "burst_count",     "type": "i32", "confidence": "data_inferred", "note": "Liczba strzalow w serii"},
+        "23": {"name": "turret_turn_rate","type": "i32", "confidence": "data_inferred", "note": "Predkosc obrotu wiezy"},
+        "27": {"name": "ammo_entry_name", "type": "str", "confidence": "data_inferred", "note": "Nazwa pocisku/amunicji (np. AMM_88PAK)"},
+        "32": {"name": "targeting_param", "type": "i32", "confidence": "data_inferred", "note": "Parametr celowania / zasieg minimalny"},
+        "37": {"name": "fire_range",      "type": "i32", "confidence": "data_inferred", "note": "Zasieg strzalu (np. Tiger=40, Pz3F=20)"},
+        "40": {"name": "reload_ticks",    "type": "i32", "confidence": "data_inferred", "note": "Czas przeladowania (np. 40, 50)"},
+        "42": {"name": "muzzle_effect",   "type": "str", "confidence": "data_inferred", "note": "Efekt wystrzalu (np. PSHOT_CANNON)"}
+      }
+    },
+    "3": {
+      "label": "Ammo/Projectiles",
+      "fields": {
+        "0":  {"name": "class_type_id",    "type": "i32", "confidence": "data_inferred", "note": "0x10401 (66561) = pocisk"},
+        "1":  {"name": "mesh_path",        "type": "str", "confidence": "data_inferred", "note": "Model pocisku"},
+        "45": {"name": "projectile_speed", "type": "i32", "confidence": "data_inferred", "note": "Predkosc lotu pocisku"},
+        "50": {"name": "damage",           "type": "i32", "confidence": "data_inferred", "note": "Obrazenia bazowe (np. AMM_88PAK=30, AMM_MAUSER=2)"},
+        "51": {"name": "armor_piercing",   "type": "i32", "confidence": "data_inferred", "note": "Typ obrazen / przebicie pancerza"},
+        "52": {"name": "splash_radius",    "type": "i32", "confidence": "data_inferred", "note": "Promien razenia odlamkowego"},
+        "53": {"name": "impact_effect",    "type": "str", "confidence": "data_inferred", "note": "Efekt trafienia (np. PEXP_AMMO_BIG1)"}
+      }
+    },
+    "4": {
+      "label": "Buildings/Structures",
+      "fields": {
+        "0": {"name": "class_type_id", "type": "i32", "confidence": "data_inferred", "note": "0x10101 (65793) = budynek"},
+        "1": {"name": "mesh_path",     "type": "str", "confidence": "data_inferred", "note": "Model budynku"},
+        "4": {"name": "icon_path",     "type": "str", "confidence": "data_inferred", "note": "Ikona UI"},
+        "7": {"name": "cost",          "type": "i32", "confidence": "code_verified", "note": "Koszt budowy (+0x1c w 0x004F9950 / 0x00525AE0)"},
+        "8": {"name": "max_hp",        "type": "i32", "confidence": "code_verified", "note": "Wytrzymalosc budynku (+0x20)"}
+      }
+    },
+    "10": {
+      "label": "Races/Factions",
+      "fields": {
+        "0": {"name": "race_code", "type": "str", "confidence": "data_inferred", "note": "USA / RUS / GER"}
+      }
+    }
+  }
+}

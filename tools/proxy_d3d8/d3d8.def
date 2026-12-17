@@ -1,0 +1,7 @@
+LIBRARY d3d8
+EXPORTS
+    Direct3D8EnableMaximizedWindowedModeShim = Proxy_Direct3D8EnableMaximizedWindowedModeShim @1
+    ValidatePixelShader = Proxy_ValidatePixelShader @2
+    ValidateVertexShader = Proxy_ValidateVertexShader @3
+    DebugSetMute = Proxy_DebugSetMute @4
+    Direct3DCreate8 = Proxy_Direct3DCreate8 @5

@@ -1,0 +1,7 @@
+--max=20
+--maxsize=40000
+addr:0071db20
+addr:006ce6f0
+addr:00763b10
+addr:0076e8e0
+ref:01102c18
